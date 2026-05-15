@@ -1,20 +1,37 @@
-.upload-buttons {
+.upload-button1, .upload-button2 {
+  font-family: inherit;
   font-size: 24px;
   padding: 10px 20px;
   border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin: 1em;
   margin-top: 0;
   margin-bottom: 24px;
+}
+
+.upload-button1 {
+  color: var(--primary);
+  background: var(--primary-bg);
 
   &:hover {
-    border-color: var(--accent-border);
+    border-color: var(--primary-border);
   }
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.upload-button2 {
+  color: var(--secondary);
+  background: var(--secondary-bg);
+
+  &:hover {
+    border-color: var(--secondary-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
     outline-offset: 2px;
   }
 }
@@ -27,8 +44,8 @@
   position: relative;
 
   .base,
-  .framework,
-  .vite {
+  .upper-file,
+  .lower-file {
     inset-inline: 0;
     margin: 0 auto;
   }
@@ -39,12 +56,12 @@
     z-index: 0;
   }
 
-  .framework,
-  .vite {
+  .upper-file,
+  .lower-file {
     position: absolute;
   }
 
-  .framework {
+  .upper-file {
     z-index: 1;
     top: 34px;
     height: 28px;
@@ -52,13 +69,13 @@
       scale(1.4);
   }
 
-  .vite {
+  .lower-file {
     z-index: 0;
     top: 107px;
     height: 26px;
     width: auto;
     transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+      scale(1);
   }
 }
 
