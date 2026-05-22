@@ -1,10 +1,10 @@
 import './App.css'
-import Upload from './components/upload'
+import FrontPage from "./components/front-page"
 
 function App() {
   return (
     <>
-      <Upload />
+      <FrontPage />
     </>
   )
 }

@@ -1,36 +1,27 @@
-import heroImg from '../assets/hero.png'
-import { File } from 'lucide-react'
+function Upload({ file, title, id, setFile }:
+  { file: File | null, title: string, id: string, setFile: React.Dispatch<React.SetStateAction<File | null>> }) {
 
-function Upload() {
-	return (
-		<>
-			<section id="center">
-				<h1>Upload Your Files Below</h1>
-				<div className="hero">
-					<img src={heroImg} className="base" width="170" height="179" alt="" />
-					<File className="upper-file" color="var(--secondary)" />
-					<File className="lower-file" color="var(--primary)"/>
-				</div>
-				<div className="upload-buttons-container">
-					<button
-						type="button"
-						className="upload-button1"
-					>
-						Upload (V1)
-					</button>
-					<button
-						type="button"
-						className="upload-button2"
-					>
-						Upload (V2)
-					</button>
-				</div>
-			</section>
+  const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const targetFiles: FileList | null = event.target.files
+    if (targetFiles !== null)
+      setFile(targetFiles[0])
+  }
 
-			<div className="ticks"></div>
-			<section id="spacer"></section>
-		</>
-	)
+  return (
+    <div >
+      <h4>{title}</h4>
+      <label htmlFor={`button${id}`} className={`upload-button${id}`}>Choose File</label>
+      <input type="file" id={`button${id}`} onChange={onFileChange}></input>
+      {file !== null ?
+        <>
+          <p>{file.name}</p>
+          <p>{new Date(file.lastModified).toLocaleString()}</p>
+        </>
+        : <>
+        <p>No File Selected</p>
+        </>}
+    </div>
+  )
 }
 
 export default Upload;
