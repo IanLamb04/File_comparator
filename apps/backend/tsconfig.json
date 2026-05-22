@@ -1,0 +1,21 @@
+{
+    // Use the root directory for configuration
+    // any overriding configs defined here
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+      "ignoreDeprecations": "5.0",
+      "types": ["node"],
+      "target": "ES6",
+      "module": "commonjs",
+      "outDir": "./dist",
+      "rootDir": "../..",
+      "sourceMap": true,
+      "lib": ["ESNext"],
+      "paths": {
+        "@shared/*": ["./shared/*"],
+        "*": ["../../*"]
+      }
+    },
+    "include": ["src/**/*", "tests/**/*", "config/**/*"],
+    "exclude": ["node_modules", "dist"]
+}
